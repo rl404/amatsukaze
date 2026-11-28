@@ -17,7 +17,9 @@
 	export let vtuber: VtuberResponseData;
 	export let histories: VtuberHistoriesResponseData[];
 
-	let open: boolean = false;
+	let openHistories: boolean = false;
+	let openNicknames: boolean = vtuber.nicknames?.length < 10;
+	let openOriginalNames: boolean = vtuber.original_names?.length < 10;
 </script>
 
 <div class="grid gap-2 sm:gap-4">
@@ -29,9 +31,19 @@
 				{#if isEmptyArray(vtuber.original_names)}
 					<P>-</P>
 				{:else}
-					{#each vtuber.original_names as name (name)}
-						<P>{name}</P>
+					{#each vtuber.original_names as name, i (i)}
+						{#if i < 10 || openOriginalNames}
+							<P>{name}</P>
+						{/if}
 					{/each}
+					{#if vtuber.original_names.length > 10}
+						<button
+							class="clickable text-primary-500"
+							onclick={() => (openOriginalNames = !openOriginalNames)}
+						>
+							show {openOriginalNames ? 'less' : 'more'}
+						</button>
+					{/if}
 				{/if}
 			</div>
 			<div>
@@ -39,9 +51,19 @@
 				{#if isEmptyArray(vtuber.nicknames)}
 					<P>-</P>
 				{:else}
-					{#each vtuber.nicknames as name (name)}
-						<P>{name}</P>
+					{#each vtuber.nicknames as name, i (i)}
+						{#if i < 10 || openNicknames}
+							<P>{name}</P>
+						{/if}
 					{/each}
+					{#if vtuber.nicknames.length > 10}
+						<button
+							class="clickable text-primary-500"
+							onclick={() => (openNicknames = !openNicknames)}
+						>
+							show {openNicknames ? 'less' : 'more'}
+						</button>
+					{/if}
 				{/if}
 			</div>
 			<div>
@@ -147,7 +169,7 @@
 				<div class="flex items-center gap-2">
 					<h4 class="font-bold">Channels</h4>
 					{#if vtuber.channels.length > 0}
-						<button class="clickable text-primary-500" onclick={() => (open = true)}>
+						<button class="clickable text-primary-500" onclick={() => (openHistories = true)}>
 							<LineChartIcon class="size-4" />
 						</button>
 						<Tooltip placement="right" arrow>click to see subcriber histories</Tooltip>
@@ -231,4 +253,4 @@
 	</Card>
 </div>
 
-<Histories bind:open {vtuber} {histories} />
+<Histories bind:open={openHistories} {vtuber} {histories} />
