@@ -6,7 +6,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
-# Stage 2: Install production dependecies
+# Stage 2: Install production dependencies
 FROM base AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
